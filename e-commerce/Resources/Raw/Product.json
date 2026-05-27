@@ -1,0 +1,143 @@
+﻿[
+  {
+    "id": 1,
+    "name": "Oversized Graphic Hoodie",
+    "price": 65,
+    "description": "Heavyweight cotton blend hoodie",
+    "image": "oversized_graphic_hoodie.jpg"
+  },
+  {
+    "id": 2,
+    "name": "Cargo Jogger Pants",
+    "price": 55,
+    "description": "Slim-fit utility joggers",
+    "image": "cargo_jogger_pants.jpg"
+  },
+  {
+    "id": 3,
+    "name": "Retro High-Top Sneakers",
+    "price": 120,
+    "description": "Classic leather high-tops",
+    "image": "retro_high_topsneakers.png"
+  },
+  {
+    "id": 4,
+    "name": "Distressed Denim Jacket",
+    "price": 85,
+    "description": "Washed black denim jacket",
+    "image": "distressed_denim_jacket.jpg"
+  },
+  {
+    "id": 5,
+    "name": "Tactical Chest Rig",
+    "price": 45,
+    "description": "Adjustable utility chest pack",
+    "image": "tactical_chest_rig.jpg"
+  },
+  {
+    "id": 6,
+    "name": "Acid-Wash Acid Tee",
+    "price": 35,
+    "description": "Relaxed-fit crewneck t-shirt",
+    "image": "acid_wash_acid_tee.jpg"
+  },
+  {
+    "id": 7,
+    "name": "Corduroy Bucket Hat",
+    "price": 28,
+    "description": "Vintage-inspired wide-wale",
+    "image": "corduroy_bucket_hat.jpg"
+  },
+  {
+    "id": 8,
+    "name": "Nylon Windbreaker Jacket",
+    "price": 70,
+    "description": "Lightweight, water-resistant half-zip",
+    "image": "matte_ripstop.jpg"
+  },
+  {
+    "id": 9,
+    "name": "Flannel Over-Shirt",
+    "price": 48,
+    "description": "Heavy plaid flannel shirt",
+    "image": "flannel.jpg"
+  },
+  {
+    "id": 10,
+    "name": "Chunky Platform Boots",
+    "price": 140,
+    "description": "Matte black combat boots",
+    "image": "chunky_platform_boots.jpeg"
+  },
+  {
+    "id": 11,
+    "name": "Mesh Trucker Cap",
+    "price": 25,
+    "description": "Five-panel foam trucker hat",
+    "image": "mesh_trucker_cap.jpg"
+  },
+  {
+    "id": 12,
+    "name": "Tie-Dye Sweatpants",
+    "price": 50,
+    "description": "Ultra-soft fleece sweatpants",
+    "image": "tie_dye_sweatpants.jpg"
+  },
+  {
+    "id": 13,
+    "name": "Cuban Link Chain Necklace",
+    "price": 32,
+    "description": "Stainless steel 12mm Cuban",
+    "image": "cuban_link_natalie_yg.jpg"
+  },
+  {
+    "id": 14,
+    "name": "Bomber Flight Jacket",
+    "price": 95,
+    "description": "Classic MA-1 inspired nylon",
+    "image": "bomber_flight_jacket.jpg"
+  },
+  {
+    "id": 15,
+    "name": "Paisley Bandana Pack",
+    "price": 15,
+    "description": "Set of three classic.",
+    "image": "paisley_bandana_pack.png"
+  },
+  {
+    "id": 16,
+    "name": "Skate Canvas Slip-Ons",
+    "price": 60,
+    "description": "Low-profile canvas shoes",
+    "image": "skate_canvas.jpg"
+  },
+  {
+    "id": 17,
+    "name": "Utility Crossbody Bag",
+    "price": 38,
+    "description": "Compact ripstop nylon",
+    "image": "utility_crossbody_bag.jpg"
+  },
+  {
+    "id": 18,
+    "name": "Distressed Knit Sweater",
+    "price": 68,
+    "description": "Loose-gauge open knit",
+    "image": "distressed_knit_sweater.jpg"
+  },
+  {
+    "id": 19,
+    "name": "Relaxed Raw-Edge Shorts",
+    "price": 40,
+    "description": "French terry sweatshorts",
+    "image": "relaxed_raw_edge_shorts.jpg"
+  },
+  {
+    "id": 20,
+    "name": "Reflective Track Jacket",
+    "price": 75,
+    "description": "Sporty track top",
+    "image": "reflective_track_jacket.jpg"
+  }
+
+]

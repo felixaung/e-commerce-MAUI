@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="e_commerce.Views.ProductDetailsPage">
+
+    <ScrollView>
+        <VerticalStackLayout  Spacing="16">
+            <Button
+                Text="Back"
+                Clicked="GoBack"
+                HorizontalOptions="Start"
+                Background="DarkGreen"/>
+
+            <Label
+                x:Name="NotFoundLabel"
+                Text="Product detail not found."
+                FontSize="18"
+                TextColor="DarkGreen"
+                IsVisible="False" />
+
+            <Grid
+                x:Name="DetailContent"
+                ColumnDefinitions="*,*"
+                ColumnSpacing="24">
+                <VerticalStackLayout Spacing="40">
+
+                    <Image
+                    Source="{Binding Image}"
+                    Aspect="AspectFit"
+                    WidthRequest="600"
+                    HeightRequest="420" />
+
+
+                    <Button
+                        Text="Add To Cart"
+                        WidthRequest="300"
+                        BackgroundColor="DarkGreen"
+                        Clicked="AddToCart" />
+
+                    <Label
+                        x:Name="CartMessageLabel"
+                        TextColor="DarkGreen"
+                        IsVisible="False"
+                        HorizontalOptions="Center"/>
+
+
+
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="1" Spacing="12">
+                    <Label
+                        Text="{Binding Name}"
+                        FontSize="28"
+                        FontAttributes="Bold"
+                        TextColor="DarkGreen" />
+
+                    <Label
+                        Text="{Binding Price, StringFormat='{}{0:C}'}"
+                        FontSize="22"
+                        TextColor="DarkGreen" />
+
+                    <Label
+                        Text="{Binding Description}"
+                        FontSize="15"
+                        TextColor="DarkGreen" />
+
+                    <Label Text="{Binding Sku, StringFormat='SKU: {0}'}" TextColor="DarkGreen" />
+                    <Label Text="{Binding Qty, StringFormat='Stock: {0}'}" TextColor="DarkGreen" />
+                    <Label Text="{Binding Rating, StringFormat='Rating: {0:F1}'}" TextColor="DarkGreen" />
+                    <Label Text="{Binding ReviewCount, StringFormat='Reviews: {0}'}" TextColor="DarkGreen" />
+                    <Label Text="{Binding Material, StringFormat='Material: {0}'}" TextColor="DarkGreen" />
+                    <Label Text="{Binding Weight, StringFormat='Weight: {0}'}" TextColor="DarkGreen" />
+                    <Label Text="{Binding Fit, StringFormat='Fit: {0}'}" TextColor="DarkGreen" />
+                    <Label Text="{Binding Origin, StringFormat='Origin: {0}'}" TextColor="DarkGreen" />
+
+                    <Label Text="Sizes" FontAttributes="Bold" TextColor="DarkGreen" />
+                    <HorizontalStackLayout
+                        BindableLayout.ItemsSource="{Binding Sizes}"
+                        Spacing="8">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate>
+                                <Border
+                                    Padding="10,4"
+                                    Stroke="DarkGreen">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="SizeTapped" />
+                                    </Border.GestureRecognizers>
+                                    <Label Text="{Binding .}" TextColor="DarkGreen" />
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </HorizontalStackLayout>
+
+                    <Label Text="Care" FontAttributes="Bold" TextColor="DarkGreen" />
+                    <Label Text="{Binding CareInstructions}" TextColor="DarkGreen" />
+                </VerticalStackLayout>
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

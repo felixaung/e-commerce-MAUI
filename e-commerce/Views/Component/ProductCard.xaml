@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="e_commerce.Views.Component.ProductCard">
+    <VerticalStackLayout Padding="5" Spacing="2">
+        <!--   WidthRequest="230" 
+        HeightRequest="250"  -->
+        <Border BackgroundColor="Transparent" 
+
+        Stroke="WhiteSmoke" 
+        StrokeThickness="3" 
+        >
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="5" />
+            </Border.StrokeShape>
+            <Grid>
+                <Image
+                    Source="{Binding Image}"
+                    Aspect="Fill" />
+            </Grid>
+
+        </Border>
+
+        <Label
+            Text="{Binding Name}"
+            HorizontalOptions="Start"
+            FontSize="15"
+            FontAttributes="Bold"
+            TextColor="DarkGreen"/>
+        <Label
+            Text="{Binding Description}"
+            HorizontalOptions="Start"
+            FontSize="10"
+            TextColor="DarkGreen"  />
+        <Label
+            Text="{Binding Price, StringFormat='{}{0:C}'}"
+            HorizontalOptions="Start"
+            TextColor="DarkGreen"/>
+    </VerticalStackLayout>
+</ContentView>
