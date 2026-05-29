@@ -16,9 +16,6 @@ namespace e_commerce.Model
         public string Description { get; set; } = string.Empty;
         public string Sku { get; set; } = string.Empty;
 
-        [JsonPropertyName("stock_quantity")]
-        public int Qty { get; set; }
-
         public float Rating { get; set; }
 
         [JsonPropertyName("review_count")]
@@ -28,7 +25,6 @@ namespace e_commerce.Model
         public string Weight {get; set; } = string.Empty;
         public string Fit {  get; set; } = string.Empty;
         public string Origin { get; set; } = string.Empty;
-        public List<string> Sizes { get; set; } = [];
 
         [JsonPropertyName("care_instructions")]
         public string CareInstructions { get; set; } = string.Empty;

@@ -18,7 +18,7 @@
     "name": "Retro High-Top Sneakers",
     "price": 120,
     "description": "Classic leather high-tops",
-    "image": "retro_high_topsneakers.png"
+    "image": "retro_high_topsneakers.jpg"
   },
   {
     "id": 4,
@@ -102,7 +102,7 @@
     "name": "Paisley Bandana Pack",
     "price": 15,
     "description": "Set of three classic.",
-    "image": "paisley_bandana_pack.png"
+    "image": "paisley_bandana_pack.jpg"
   },
   {
     "id": 16,

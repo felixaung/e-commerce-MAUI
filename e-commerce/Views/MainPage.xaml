@@ -2,16 +2,15 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:viewModels="clr-namespace:e_commerce.ViewModels"
-             xmlns:views="clr-namespace:e_commerce.Views"
              x:Class="e_commerce.Views.MainPage"
-             BackgroundColor="#1E1E1E">
+             BackgroundColor="{StaticResource AppShellBackground}">
 
     <ContentPage.BindingContext>
         <viewModels:MainPageViewModel />
     </ContentPage.BindingContext>
 
     <ContentPage.Resources>
-        <viewModels:CartItemViewModel x:Key="CartIteViewModel" />
+        <viewModels:CartItemViewModel x:Key="CartItemViewModel" />
 
         <Style x:Key="TabLabelStyle" TargetType="Label">
             <Setter Property="Padding" Value="8" />
@@ -25,7 +24,7 @@
         <Grid Grid.Row="0" 
               ColumnDefinitions="*,*,*"
               Padding="40,20"
-              BackgroundColor="FloralWhite">
+              BackgroundColor="{StaticResource AppHeaderBackground}">
 
             <Image Source="appicon.png"
                    WidthRequest="32"
@@ -82,6 +81,9 @@
                                    Spacing="20">
 
                 <HorizontalStackLayout Spacing="5" VerticalOptions="Center">
+                    <HorizontalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding ShowCartCommand}" />
+                    </HorizontalStackLayout.GestureRecognizers>
 
                     <Image Source="ic_cart_fill.png" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" />
 
@@ -105,31 +107,8 @@
             </HorizontalStackLayout>
 
         </Grid>
-
-        <ScrollView Grid.Row="1" Padding="20" Background="Snow">
-            <Grid>
-                <ContentView IsVisible="{Binding IsProductSelected}">
-                    <Grid>
-                        <ContentView x:Name="ProductListContainer">
-                            <views:ProductPage x:Name="ProductListView" />
-                        </ContentView>
-
-                        <ContentView
-                            x:Name="ProductDetailContainer"
-                            IsVisible="False">
-                            <views:ProductDetailsPage x:Name="ProductDetailView" />
-                        </ContentView>
-                    </Grid>
-                </ContentView>
-
-                <ContentView IsVisible="{Binding IsOrderListSelected}">
-                    <views:OrderList />
-                </ContentView>
-
-                <ContentView IsVisible="{Binding IsCollectionSelected}">
-                    <views:Collections />
-                </ContentView>
-            </Grid>
+        <ScrollView Grid.Row="1" Padding="20" BackgroundColor="{StaticResource AppContentBackground}">
+            <ContentView x:Name="MainContent" />
         </ScrollView>
 
     </Grid>

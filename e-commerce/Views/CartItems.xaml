@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="e_commerce.Views.CartItems">
+    <Grid RowDefinitions="Auto,*,Auto,Auto"
+          Padding="12"
+          RowSpacing="12">
+        <Label
+            Grid.Row="0"
+            Text="My Cart"
+            FontSize="22"
+            FontAttributes="Bold"
+            TextColor="DarkGreen"
+            HorizontalOptions="Center" />
+
+        <CollectionView
+            Grid.Row="1"
+            ItemsSource="{Binding CartItems}"> 
+            <CollectionView.EmptyView>
+                <Label
+                    Text="Cart is empty."
+                    HorizontalOptions="Center"
+                    TextColor="DarkGreen" />
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid
+                        ColumnDefinitions="*,*,*"
+                        HorizontalOptions="Fill" 
+                        Padding="12"
+                        ColumnSpacing="16">
+                        <Label Text="{Binding Name}" TextColor="Black" HorizontalTextAlignment="Center"  />
+                        <Label Grid.Column="1" Text="{Binding Price, StringFormat='{}{0:C}'}" TextColor="Black" HorizontalTextAlignment="Center" />
+                        <Label Grid.Column="2" Text="{Binding Qty}" TextColor="Black" HorizontalTextAlignment="Center"  />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Grid
+            Grid.Row="2"
+            ColumnDefinitions="*,*"
+            Padding="12"
+            ColumnSpacing="16">
+            <Label
+                Text="{Binding TotalQty, StringFormat='Total Qty: {0}'}"
+                TextColor="DarkGreen"
+                FontAttributes="Bold"
+                HorizontalTextAlignment="Center" />
+            <Label
+                Grid.Column="1"
+                Text="{Binding TotalPrice, StringFormat='Total Price: {0:C}'}"
+                TextColor="DarkGreen"
+                FontAttributes="Bold"
+                HorizontalTextAlignment="Center" />
+        </Grid>
+
+        <Button
+            Grid.Row="3"
+            Text="Order"
+            Clicked="Order_Clicked"
+            /> 
+
+    </Grid>   
+</ContentView>

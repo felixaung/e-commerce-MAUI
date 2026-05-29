@@ -1,43 +1,74 @@
+using System.ComponentModel;
 using e_commerce.ViewModels;
 
 namespace e_commerce.Views
 {
     public partial class MainPage : ContentPage
     {
+        private readonly ProductPage productPage = new();
+        private readonly ProductDetailsPage productDetailsPage = new();
+        private readonly OrderList orderList = new();
+        private readonly Collections collections = new();
+        private readonly CartItems cartItems = new();
+
         public MainPage()
         {
             InitializeComponent();
-            ProductListView.ProductSelected += ProductListView_ProductSelected;
-            ProductDetailView.BackRequested += ProductDetailView_BackRequested;
+
+            productPage.ProductSelected += ProductPage_ProductSelected;
+            productDetailsPage.BackRequested += ProductDetailsPage_BackRequested;
 
             if (BindingContext is MainPageViewModel viewModel)
             {
-                viewModel.PropertyChanged += (_, _) =>
-                {
-                    if (!viewModel.IsProductSelected)
-                    {
-                        ShowProductList();
-                    }
-                };
+                viewModel.PropertyChanged += MainPageViewModel_PropertyChanged;
+            }
+
+            ShowProductPage();
+        }
+
+        private void MainPageViewModel_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (sender is not MainPageViewModel viewModel || e.PropertyName != nameof(MainPageViewModel.SelectedTab))
+            {
+                return;
+            }
+
+            switch (viewModel.SelectedTab)
+            {
+                case "Product":
+                    ShowProductPage();
+                    break;
+                case "OrderList":
+                    SetMainContent(orderList);
+                    break;
+                case "Collections":
+                    SetMainContent(collections);
+                    break;
+                case "Cart":
+                    SetMainContent(cartItems);
+                    break;
             }
         }
 
-        private async void ProductListView_ProductSelected(object? sender, int productId)
+        private async void ProductPage_ProductSelected(object? sender, int productId)
         {
-            await ProductDetailView.LoadProductDetailAsync(productId);
-            ProductListContainer.IsVisible = false;
-            ProductDetailContainer.IsVisible = true;
+            await productDetailsPage.LoadProductDetailAsync(productId);
+            SetMainContent(productDetailsPage);
         }
 
-        private void ProductDetailView_BackRequested(object? sender, EventArgs e)
+        private void ProductDetailsPage_BackRequested(object? sender, EventArgs e)
         {
-            ShowProductList();
+            ShowProductPage();
         }
 
-        private void ShowProductList()
+        private void ShowProductPage()
         {
-            ProductDetailContainer.IsVisible = false;
-            ProductListContainer.IsVisible = true;
+            SetMainContent(productPage);
+        }
+
+        private void SetMainContent(View view)
+        {
+            MainContent.Content = view;
         }
     }
 }

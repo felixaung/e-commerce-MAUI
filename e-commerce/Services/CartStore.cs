@@ -11,5 +11,10 @@ namespace e_commerce.Services
         {
             Items.Add(item);
         }
+
+        public static void Clear()
+        {
+            Items.Clear();
+        }
     }
 }

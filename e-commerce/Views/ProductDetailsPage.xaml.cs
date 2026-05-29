@@ -9,8 +9,6 @@ namespace e_commerce.Views
         private readonly ProductDetailViewModel viewModel = new();
         private ProductDetail? currentProductDetail;
         private Border? selectedSizeBorder;
-        private string? selectedSize;
-
         public event EventHandler? BackRequested;
 
         public ProductDetailsPage()
@@ -32,7 +30,6 @@ namespace e_commerce.Views
             if (productDetail is not null)
             {
                 currentProductDetail = productDetail;
-                selectedSize = null;
                 selectedSizeBorder = null;
                 CartMessageLabel.IsVisible = false;
                 BindingContext = productDetail;
@@ -41,33 +38,7 @@ namespace e_commerce.Views
 
         private void GoBack(object sender, EventArgs e)
         {
-            ClearSelectedSize();
             BackRequested?.Invoke(this, EventArgs.Empty);
-        }
-
-        private void SizeTapped(object sender, TappedEventArgs e)
-        {
-            if (sender is not Border border || border.BindingContext is not string size)
-            {
-                return;
-            }
-
-            if (selectedSize == size)
-            {
-                SetSizeSelected(border, false);
-                selectedSize = null;
-                selectedSizeBorder = null;
-                return;
-            }
-
-            if (selectedSizeBorder is not null)
-            {
-                SetSizeSelected(selectedSizeBorder, false);
-            }
-
-            selectedSize = size;
-            selectedSizeBorder = border;
-            SetSizeSelected(border, true);
         }
 
         private void AddToCart(object sender, EventArgs e)
@@ -77,46 +48,23 @@ namespace e_commerce.Views
                 return;
             }
 
-            if (string.IsNullOrWhiteSpace(selectedSize))
-            {
-                CartMessageLabel.Text = "Select a size first.";
-                CartMessageLabel.IsVisible = true;
-                return;
-            }
 
             CartStore.Add(new CartItem
             {
                 ProductId = currentProductDetail.Id,
                 Name = currentProductDetail.Name,
-                Size = selectedSize,
-                Price = currentProductDetail.Price
+                Price = currentProductDetail.Price,
+                Qty = 1,
             });
 
-            CartMessageLabel.Text = $"Added {currentProductDetail.Name} / {selectedSize} to cart.";
+            CartMessageLabel.Text = $"Added {currentProductDetail.Name}";
             CartMessageLabel.IsVisible = true;
-            ClearSelectedSize();
+
+
+
 
         }
 
-        private static void SetSizeSelected(Border border, bool isSelected)
-        {
-            border.BackgroundColor = isSelected ? Colors.DarkGreen : Colors.Transparent;
 
-            if (border.Content is Label label)
-            {
-                label.TextColor = isSelected ? Colors.White : Colors.DarkGreen;
-            }
-        }
-
-        private void ClearSelectedSize()
-        {
-            if (selectedSizeBorder is not null)
-            {
-                SetSizeSelected(selectedSizeBorder, false);
-            }
-
-            selectedSize = null;
-            selectedSizeBorder = null;
-        }
     }
 }

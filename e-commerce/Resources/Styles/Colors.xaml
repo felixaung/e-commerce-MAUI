@@ -28,6 +28,15 @@
     <Color x:Key="Gray900">#212121</Color>
     <Color x:Key="Gray950">#141414</Color>
 
+    <Color x:Key="AppShellBackground">#1E1E1E</Color>
+    <Color x:Key="AppHeaderBackground">FloralWhite</Color>
+    <Color x:Key="AppContentBackground">Snow</Color>
+    <Color x:Key="AppDialogBackground">White</Color>
+    <Color x:Key="AppAccentColor">DarkGreen</Color>
+    <Color x:Key="AppDangerColor">Red</Color>
+    <Color x:Key="AppMutedButtonBackground">LightGray</Color>
+    <Color x:Key="AppTransparentBackground">Transparent</Color>
+
     <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource Primary}"/>
     <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource Secondary}"/>
     <SolidColorBrush x:Key="TertiaryBrush" Color="{StaticResource Tertiary}"/>
@@ -42,4 +51,13 @@
     <SolidColorBrush x:Key="Gray600Brush" Color="{StaticResource Gray600}"/>
     <SolidColorBrush x:Key="Gray900Brush" Color="{StaticResource Gray900}"/>
     <SolidColorBrush x:Key="Gray950Brush" Color="{StaticResource Gray950}"/>
+
+    <SolidColorBrush x:Key="AppShellBackgroundBrush" Color="{StaticResource AppShellBackground}"/>
+    <SolidColorBrush x:Key="AppHeaderBackgroundBrush" Color="{StaticResource AppHeaderBackground}"/>
+    <SolidColorBrush x:Key="AppContentBackgroundBrush" Color="{StaticResource AppContentBackground}"/>
+    <SolidColorBrush x:Key="AppDialogBackgroundBrush" Color="{StaticResource AppDialogBackground}"/>
+    <SolidColorBrush x:Key="AppAccentBrush" Color="{StaticResource AppAccentColor}"/>
+    <SolidColorBrush x:Key="AppDangerBrush" Color="{StaticResource AppDangerColor}"/>
+    <SolidColorBrush x:Key="AppMutedButtonBackgroundBrush" Color="{StaticResource AppMutedButtonBackground}"/>
+    <SolidColorBrush x:Key="AppTransparentBackgroundBrush" Color="{StaticResource AppTransparentBackground}"/>
 </ResourceDictionary>

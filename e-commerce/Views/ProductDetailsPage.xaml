@@ -7,9 +7,10 @@
         <VerticalStackLayout  Spacing="16">
             <Button
                 Text="Back"
+                TextColor="White"
                 Clicked="GoBack"
                 HorizontalOptions="Start"
-                Background="DarkGreen"/>
+                BackgroundColor="{StaticResource AppAccentColor}"/>
 
             <Label
                 x:Name="NotFoundLabel"
@@ -34,7 +35,8 @@
                     <Button
                         Text="Add To Cart"
                         WidthRequest="300"
-                        BackgroundColor="DarkGreen"
+                        TextColor="White"
+                        BackgroundColor="{StaticResource AppAccentColor}"
                         Clicked="AddToCart" />
 
                     <Label
@@ -65,31 +67,12 @@
                         TextColor="DarkGreen" />
 
                     <Label Text="{Binding Sku, StringFormat='SKU: {0}'}" TextColor="DarkGreen" />
-                    <Label Text="{Binding Qty, StringFormat='Stock: {0}'}" TextColor="DarkGreen" />
                     <Label Text="{Binding Rating, StringFormat='Rating: {0:F1}'}" TextColor="DarkGreen" />
                     <Label Text="{Binding ReviewCount, StringFormat='Reviews: {0}'}" TextColor="DarkGreen" />
                     <Label Text="{Binding Material, StringFormat='Material: {0}'}" TextColor="DarkGreen" />
                     <Label Text="{Binding Weight, StringFormat='Weight: {0}'}" TextColor="DarkGreen" />
                     <Label Text="{Binding Fit, StringFormat='Fit: {0}'}" TextColor="DarkGreen" />
                     <Label Text="{Binding Origin, StringFormat='Origin: {0}'}" TextColor="DarkGreen" />
-
-                    <Label Text="Sizes" FontAttributes="Bold" TextColor="DarkGreen" />
-                    <HorizontalStackLayout
-                        BindableLayout.ItemsSource="{Binding Sizes}"
-                        Spacing="8">
-                        <BindableLayout.ItemTemplate>
-                            <DataTemplate>
-                                <Border
-                                    Padding="10,4"
-                                    Stroke="DarkGreen">
-                                    <Border.GestureRecognizers>
-                                        <TapGestureRecognizer Tapped="SizeTapped" />
-                                    </Border.GestureRecognizers>
-                                    <Label Text="{Binding .}" TextColor="DarkGreen" />
-                                </Border>
-                            </DataTemplate>
-                        </BindableLayout.ItemTemplate>
-                    </HorizontalStackLayout>
 
                     <Label Text="Care" FontAttributes="Bold" TextColor="DarkGreen" />
                     <Label Text="{Binding CareInstructions}" TextColor="DarkGreen" />

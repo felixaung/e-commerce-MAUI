@@ -8,10 +8,10 @@
             VerticalOptions="Center" 
             HorizontalOptions="Center" />
 
-        <CollectionView ItemsSource="{Binding CartItems}">
+        <CollectionView ItemsSource="{Binding Orders}">
             <CollectionView.EmptyView>
                 <Label
-                    Text="Cart is empty."
+                    Text="Order list is empty."
                     HorizontalOptions="Center"
                     TextColor="DarkGreen" />
             </CollectionView.EmptyView>
@@ -19,14 +19,19 @@
             <CollectionView.ItemTemplate>
                 <DataTemplate>
                     <Grid
-                        ColumnDefinitions="*,Auto,Auto"
+                        ColumnDefinitions="Auto,*,Auto"
                         Padding="12"
                         ColumnSpacing="16">
-                        <Label Text="{Binding Name}" TextColor="DarkGreen" />
-                        <Label Grid.Column="1" Text="{Binding Size}" TextColor="DarkGreen" />
+                        <Label
+                            Text="{Binding Id, StringFormat='#{0}'}"
+                            TextColor="DarkGreen" />
+                        <Label
+                            Grid.Column="1"
+                            Text="{Binding Status}"
+                            TextColor="DarkGreen" />
                         <Label
                             Grid.Column="2"
-                            Text="{Binding Price, StringFormat='{}{0:C}'}"
+                            Text="{Binding Total, StringFormat='{}{0:C}'}"
                             TextColor="DarkGreen" />
                     </Grid>
                 </DataTemplate>

@@ -5,11 +5,10 @@
     <VerticalStackLayout Padding="5" Spacing="2">
         <!--   WidthRequest="230" 
         HeightRequest="250"  -->
-        <Border BackgroundColor="Transparent" 
+        <Border BackgroundColor="{StaticResource AppTransparentBackground}" 
 
         Stroke="WhiteSmoke" 
-        StrokeThickness="3" 
-        >
+        StrokeThickness="3">
             <Border.StrokeShape>
                 <RoundRectangle CornerRadius="5" />
             </Border.StrokeShape>
