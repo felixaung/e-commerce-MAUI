@@ -1,3 +1,4 @@
+using CommunityToolkit.Maui.Extensions;
 using e_commerce.Services;
 
 namespace e_commerce.Views.Popup;
@@ -27,8 +28,21 @@ public partial class OrderConfirmPopup : CommunityToolkit.Maui.Views.Popup
 
     private async void OnOkClicked(object sender, EventArgs e)
     {
-        SaveOrder("Paid");
+        var currentPage = Application.Current?.Windows.FirstOrDefault()?.Page;
+
+        if (currentPage is null)
+        {
+            return;
+        }
+
+        var paymentPopup = new PaymentCalculatorPopup(totalPrice);
+        paymentPopup.PaymentAccepted += (_, _) =>
+        {
+            SaveOrder("Paid");
+        };
+
         await CloseAsync();
+        await currentPage.ShowPopupAsync(paymentPopup);
     }
 
     private async void OnCODClicked(object sender, EventArgs e)

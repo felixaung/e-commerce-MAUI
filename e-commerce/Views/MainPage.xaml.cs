@@ -8,7 +8,7 @@ namespace e_commerce.Views
         private readonly ProductPage productPage = new();
         private readonly ProductDetailsPage productDetailsPage = new();
         private readonly OrderList orderList = new();
-        private readonly Collections collections = new();
+        //private readonly Collections collections = new();
         private readonly CartItems cartItems = new();
 
         public MainPage()
@@ -41,9 +41,9 @@ namespace e_commerce.Views
                 case "OrderList":
                     SetMainContent(orderList);
                     break;
-                case "Collections":
-                    SetMainContent(collections);
-                    break;
+                //case "Collections":
+                //    SetMainContent(collections);
+                //    break;
                 case "Cart":
                     SetMainContent(cartItems);
                     break;
@@ -69,6 +69,11 @@ namespace e_commerce.Views
         private void SetMainContent(View view)
         {
             MainContent.Content = view;
+        }
+
+        private void LogoutTapped(object sender, TappedEventArgs e)
+        {
+            Application.Current?.Quit();
         }
     }
 }

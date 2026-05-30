@@ -61,17 +61,6 @@
                     </Label.GestureRecognizers>
                 </Label>
 
-                <Label Text="Collections" Style="{StaticResource TabLabelStyle}">
-                    <Label.Triggers>
-                        <DataTrigger TargetType="Label" Binding="{Binding IsCollectionSelected}" Value="True">
-                            <Setter Property="TextColor" Value="DarkGreen"/>
-                            <Setter Property="TextDecorations" Value="Underline"/>
-                        </DataTrigger>
-                    </Label.Triggers>
-                    <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding ShowCollectionCommand}"/>
-                    </Label.GestureRecognizers>
-                </Label>
 
             </HorizontalStackLayout>
 
@@ -96,11 +85,11 @@
                 </HorizontalStackLayout>
 
                 <HorizontalStackLayout Spacing="5" VerticalOptions="Center">
-                    <Image Source="ic_person_fill.png" 
-                           WidthRequest="24" 
-                           HeightRequest="24" 
-                           VerticalOptions="Center"/>
-                    <Label Text="Profile" 
+                    <HorizontalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="LogoutTapped" />
+                    </HorizontalStackLayout.GestureRecognizers>
+
+                    <Label Text="Log out" 
                            TextColor="DarkGreen"
                            VerticalOptions="Center"/>
                 </HorizontalStackLayout>

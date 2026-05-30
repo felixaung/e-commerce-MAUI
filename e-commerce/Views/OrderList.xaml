@@ -5,8 +5,35 @@
     <VerticalStackLayout Spacing="12">
         <Label 
             Text="Order List"
+            FontSize="22"
+            FontAttributes="Bold"
+            TextColor="{StaticResource AppAccentColor}"
             VerticalOptions="Center" 
             HorizontalOptions="Center" />
+
+        <Grid
+            ColumnDefinitions="*,*,*"
+            Padding="12,8"
+            ColumnSpacing="16"
+            BackgroundColor="{StaticResource AppHeaderBackground}">
+            <Label
+                Text="Order No"
+                FontAttributes="Bold"
+                TextColor="{StaticResource AppAccentColor}"
+                HorizontalTextAlignment="Center" />
+            <Label
+                Grid.Column="1"
+                Text="Price"
+                FontAttributes="Bold"
+                TextColor="{StaticResource AppAccentColor}"
+                HorizontalTextAlignment="Center" />
+            <Label
+                Grid.Column="2"
+                Text="Status"
+                FontAttributes="Bold"
+                TextColor="{StaticResource AppAccentColor}"
+                HorizontalTextAlignment="Center" />
+        </Grid>
 
         <CollectionView ItemsSource="{Binding Orders}">
             <CollectionView.EmptyView>
@@ -19,20 +46,23 @@
             <CollectionView.ItemTemplate>
                 <DataTemplate>
                     <Grid
-                        ColumnDefinitions="Auto,*,Auto"
-                        Padding="12"
+                        ColumnDefinitions="*,*,*"
+                        Padding="12,10"
                         ColumnSpacing="16">
                         <Label
-                            Text="{Binding Id, StringFormat='#{0}'}"
-                            TextColor="DarkGreen" />
+                            Text="{Binding Id, StringFormat='ORD-{0:0000}'}"
+                            TextColor="{StaticResource AppAccentColor}"
+                            HorizontalTextAlignment="Center" />
                         <Label
                             Grid.Column="1"
-                            Text="{Binding Status}"
-                            TextColor="DarkGreen" />
+                            Text="{Binding Total, StringFormat='{}{0:C}'}"
+                            TextColor="{StaticResource AppAccentColor}"
+                            HorizontalTextAlignment="Center" />
                         <Label
                             Grid.Column="2"
-                            Text="{Binding Total, StringFormat='{}{0:C}'}"
-                            TextColor="DarkGreen" />
+                            Text="{Binding Status}"
+                            TextColor="{StaticResource AppAccentColor}"
+                            HorizontalTextAlignment="Center" />
                     </Grid>
                 </DataTemplate>
             </CollectionView.ItemTemplate>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    x:Class="e_commerce.Views.Popup.PaymentCalculatorPopup">
+
+    <Border
+        BackgroundColor="{StaticResource AppDialogBackground}"
+        Padding="20"
+        WidthRequest="340">
+        <Border.StrokeShape>
+            <RoundRectangle CornerRadius="12" />
+        </Border.StrokeShape>
+
+        <VerticalStackLayout Spacing="14">
+            <Label
+                Text="Payment"
+                FontSize="22"
+                FontAttributes="Bold"
+                TextColor="{StaticResource AppAccentColor}"
+                HorizontalOptions="Center" />
+
+            <Label
+                x:Name="CostAmountLabel"
+                FontSize="16"
+                TextColor="{StaticResource AppAccentColor}" />
+
+            <Entry
+                x:Name="PayAmountEntry"
+                Keyboard="Numeric"
+                Placeholder="Pay amount"
+                TextColor="{StaticResource AppAccentColor}"
+                TextChanged="OnPayAmountChanged" />
+
+
+            <Label
+                x:Name="ReturnAmountLabel"
+                FontSize="16"
+                FontAttributes="Bold"
+                TextColor="{StaticResource AppAccentColor}" />
+
+            <Label
+                x:Name="ErrorLabel"
+                FontSize="13"
+                IsVisible="False"
+                TextColor="{StaticResource AppDangerColor}" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button
+                    Text="Cancel"
+                    BackgroundColor="{StaticResource AppDangerColor}"
+                    TextColor="{StaticResource White}"
+                    Clicked="OnCancelClicked" />
+
+                <Button
+                    Grid.Column="1"
+                    Text="Confirm Paid"
+                    BackgroundColor="{StaticResource AppAccentColor}"
+                    TextColor="{StaticResource White}"
+                    Clicked="OnConfirmPaidClicked" />
+            </Grid>
+        </VerticalStackLayout>
+    </Border>
+</toolkit:Popup>

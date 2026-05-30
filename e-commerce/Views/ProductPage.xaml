@@ -10,12 +10,16 @@
             SelectionMode="Single"
             SelectionChanged="ProductsCollection_SelectionChanged">
             <CollectionView.ItemsLayout>
-                <GridItemsLayout Orientation="Vertical" Span="4" />
+                <GridItemsLayout
+                    Orientation="Vertical"
+                    Span="4"
+                    HorizontalItemSpacing="10"
+                    VerticalItemSpacing="14" />
             </CollectionView.ItemsLayout>
 
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-                    <components:ProductCard />
+                    <components:ProductCard Margin="4" />
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
